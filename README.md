@@ -2,6 +2,8 @@
 
 Kurs wiersza poleceń w 15 zgłoszeniach. Kapi od wczoraj zarządza serwerownią i potrzebuje pomocy: zgubiła raport, dysk jest pełny, a drukarka coś knuje. Każda lekcja ma wersję dla **Linuxa (bash)** i **Windows (cmd)**. Ukończona zapala światło w kolejnym pokoju budynku.
 
+**Aplikacja:** https://app.cappysoft.pl/CappyPasta-Konsola/
+
 Otwórz `index.html` albo jeden plik `dist/CappyPasta-Konsola.html`. Nie trzeba niczego instalować ani zakładać konta. Kurs działa bez internetu, po polsku i po angielsku, na komputerze i na telefonie. Prawdziwych plików nie dotyka.
 
 ## Lekcje
@@ -48,7 +50,7 @@ Każda lekcja ma co najmniej dwa różne rozwiązania w teście. Nie sprawdzono 
 
 ## Budowa
 
-Zwykłe pliki HTML, CSS i JavaScript, bez zależności. Własne pliki kursu to `index.html`, `src/js/app.js` i `src/css/app.css`. Reszta `src/js` i `src/css` to kopia silnika z **CappyTerminal**: zmieniaj ją tam i przenoś skryptem `tools/synchronizuj.js`.
+Zwykłe pliki HTML, CSS i JavaScript, bez zależności. Własne pliki kursu to `index.html`, `src/js/app.js` i `src/css/app.css`. Reszta `src/js` i `src/css` to kopia silnika z [CappyTerminal](https://github.com/thecappiestsoft/CappyTerminal): zmieniaj ją tam i przenoś skryptem `tools/synchronizuj.js`.
 
 ## Licencja
 
