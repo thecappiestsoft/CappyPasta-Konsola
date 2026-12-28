@@ -60,7 +60,7 @@ Postęp zostaje w tej przeglądarce i nigdzie nie jest wysyłany. Na wspólnym k
 node tools/lekcje.js          każda lekcja, oba systemy, oba języki, wszystkie rozwiązania wzorcowe
 node tools/test.js            komendy, flagi i cofanie
 node tools/bundle.js          jeden plik w dist/
-node tools/przegladarka.js    30 lekcji w obu ścieżkach wpisanych w Chrome, telefon, kontrast, druk
+node tools/przegladarka.js    30 lekcji w obu ścieżkach wpisanych w Chrome, telefon, kontrast, powiększenie do 400%, fokus, druk
 ```
 
 Każda lekcja ma co najmniej dwa różne rozwiązania w teście. Nie sprawdzono kursu na prawdziwych telefonach, w Firefoksie, Safari ani z czytnikiem ekranu. Zgodność komend z prawdziwymi systemami i jej granice opisuje README projektu CappyTerminal.

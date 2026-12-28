@@ -280,7 +280,7 @@ main:focus{outline:0}
 .budynek:before{content:"";position:absolute;left:-1.6rem;right:-1.6rem;bottom:calc(100% + .7rem);height:1rem;background:#8b3f36;border-radius:.3rem .3rem 0 0}
 .pietro{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
 .pokoj{position:relative;overflow:hidden;background:#22384d;color:#eef4f8;text-decoration:none;border-radius:.2rem;padding:.45rem .7rem;display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;transition:background .35s}
-.pokoj:hover{background:#34536f}.pokoj:focus-visible{outline-offset:-3px;outline-width:4px;z-index:2}
+.pokoj:hover{background:#34536f}.pokoj:focus-visible{outline-offset:-3px;outline-width:4px;z-index:2}.pokoj.jest:focus-visible{outline-color:#17304a}
 .pokoj .blacha{font-size:.85rem;padding:.28rem .45rem;background:#0f1e2c;color:#a8ffcb}.pokoj b{font-size:1.02rem;line-height:1.2;max-width:calc(100cqw - min(34cqw,7.4rem) - 1.4rem);position:relative;z-index:1}
 .pokoj .nr{font:700 1rem/1 var(--mono)}.p-gorka{display:flex;align-items:center;gap:.5rem;position:relative;z-index:1}
 .pokoj .rack{position:absolute;right:.5rem;bottom:0;width:34%;max-width:7.4rem;height:86%}
@@ -314,11 +314,13 @@ main:focus{outline:0}
 .pokoj{padding:.25rem .35rem}.pokoj .rack{display:none}.pokoj b,.pokoj.tutaj b{max-width:none;font-size:.78rem;line-height:1.12;font-weight:700}.pokoj .blacha{font-size:.72rem;padding:.18rem .3rem}.pokoj .nr{font-size:.85rem}.p-gorka{gap:.3rem}.pokoj.tutaj .kapi-ramka{--kw:2.2rem}.pokoj.tutaj .p-gorka{height:1.35rem}
 .mapa .stopka{padding:0;font-size:.78rem;flex:none;margin:0 -.5rem}
 .strona main{padding:.8rem .7rem 1.4rem}.por th,.por td{padding:.4rem .35rem;font-size:.85rem}.odznaki{grid-template-columns:minmax(0,1fr)}}
-@media (max-height:480px){.mapa{flex-direction:row;padding-top:2.6rem}.m-lewa{width:14rem;justify-content:flex-start}.m-lewa h1{position:absolute;top:.5rem;left:.7rem}.m-gora{top:0}.mapa .stopka{display:none}.narz{grid-template-columns:repeat(2,minmax(0,1fr))}.pokoj b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
+@media (max-height:480px){.mapa{flex-direction:row;padding-top:2.6rem}.m-lewa{width:14rem;justify-content:flex-start}.m-lewa h1{position:absolute;top:.5rem;left:.7rem}.m-gora{top:0}.mapa .stopka{display:none}.narz{grid-template-columns:repeat(2,minmax(0,1fr))}.mapa{height:auto;min-height:var(--h);overflow:visible}.pietro{flex:1 0 2.95rem}.pokoj{padding:.1rem .3rem;gap:.05rem}.pokoj b,.pokoj.tutaj b{font-size:.74rem;line-height:1.05}.pokoj.tutaj .kapi-ramka{display:none}.pokoj.tutaj .blacha{display:inline-block}.pokoj.tutaj .p-gorka{height:auto}}
 @media print{body{background:#fff;color:#000}.s-gora,.stopka,.niedruk{display:none!important}.strona main{padding:0;width:100%}.por thead th{background:#fff;color:#000;border-bottom:2px solid #000}.por{font-size:10pt}@page{margin:14mm}.kom-p{break-inside:avoid}}
 @media (max-width:760px) and (max-height:600px){.pokoj{padding:.18rem .3rem;gap:.08rem}.pokoj b{font-size:.74rem;line-height:1.08}.m-lewa .glowny,.mapa .wybor button,.narz>*{min-height:2.5rem}.mapa .wybor button{padding:.2rem;white-space:nowrap;font-size:.95rem}.narz>*{font-size:.7rem}.pokoj .blacha{font-size:.66rem;padding:.15rem .22rem}.pokoj.tutaj .kapi-ramka{display:none}.pokoj.tutaj .blacha{display:inline-block}.pokoj.tutaj .p-gorka{height:auto}.mapa{gap:.3rem}.m-lewa{gap:.3rem}}
 @media (max-width:340px){.pokoj b,.pokoj.tutaj b{font-size:.7rem}}
 @media (min-width:761px) and (max-width:1000px) and (min-height:481px){.mapa{grid-template-columns:14rem minmax(0,1fr);gap:0 1.6rem;padding-left:1rem;padding-right:1rem}.mapa .stopka{margin:0 -1rem}.narz{grid-template-columns:minmax(0,1fr)}.budynek:before{left:-1.1rem;right:-1.1rem}.pokoj{padding:.45rem .5rem}.pokoj b{font-size:.95rem}.m-lewa h1{font-size:2.4rem}}
+/* powiększenie 400% (okno 320×256): jedna kolumna, strona się przewija, nic nie jest ucięte */
+@media (max-width:560px) and (max-height:480px){.mapa{flex-direction:column;padding-top:.4rem}.m-lewa{width:auto}.m-lewa h1{position:static}.m-gora{top:.1rem}.ulica{flex:none}.pietro{flex:none;height:4.4rem}.mapa .stopka{display:block}.pokoj{padding:.25rem .3rem}}
 </style>
 </head>
 <body>
@@ -3654,7 +3656,7 @@ main:focus{outline:0}
 /* CappyPasta – Konsola: mapa serwerowni i kurs w 30 zgłoszeniach, w dwóch budynkach po 15. Stałe adresy: #linux, #windows, #linux/7, #windows/0 (piaskownica), #notatki, #odznaki */
 (function (CT) {
   'use strict';
-  const U = CT.UI, { h, svg, L } = U, app = document.getElementById('app'), KOL = ['zolty', 'niebieski', 'czerwony', 'zielony', 'fiolet', 'pomarancz'], SYS = { linux: 'Linux', windows: 'Windows' }, NA = 15; let S = null, swieze = null, budynek = null;
+  const U = CT.UI, { h, svg, L } = U, app = document.getElementById('app'), KOL = ['zolty', 'niebieski', 'czerwony', 'zielony', 'fiolet', 'pomarancz'], SYS = { linux: 'Linux', windows: 'Windows' }, NA = 15; let S = null, swieze = null, budynek = null, fokus = '';
   U.klucz = 'cappypasta-konsola'; const idz = a => { if (location.hash === a) trasa(); else location.hash = a; }, inny = os => os === 'linux' ? 'windows' : 'linux';
   const ok = (os, n) => !!(U.P.lekcje[os + '/' + n] && U.P.lekcje[os + '/' + n].ok), x = (os, n) => CT.lekcja(os, n, U.P.lang, { wybor: U.P.wybor[os], wybor11: U.P.wybor[os + '/11'], zaliczone: [], ziarno: 1 }), nast = os => { for (let i = 1; i <= CT.ile(os); i++) if (!ok(os, i)) return i; return 0; };
   const rack = i => { const s = svg('svg', { viewBox: '0 0 60 80', preserveAspectRatio: 'xMaxYMax meet', class: 'rack', 'aria-hidden': 'true' }); s.append(svg('path', { class: 'sz', d: 'M4 4h52v76H4z' })); for (let j = 0; j < 6; j++) { const w = 20 + (i * 7 + j * 11) % 20; s.append(svg('path', { class: 'j', d: `M9 ${9 + j * 12}h${w}v7h-${w}z` }), svg('circle', { class: 'l', cx: 48, cy: 12.5 + j * 12, r: 2.6 })); } return s; };
@@ -3666,17 +3668,18 @@ main:focus{outline:0}
     const postaw = b => { const pietra = []; for (let p = b * NA; p < Math.min((b + 1) * NA, CT.ile(os)); p += 3) pietra.push(h('div.pietro', {}, [1, 2, 3].map(j => pokoj(p + j)))); dom.className = 'budynek b' + b; dom.setAttribute('aria-label', L('Lekcje: ', 'Lessons: ') + DOMY[b]); dom.replaceChildren(...pietra); }; postaw(ktory);
     const domy = U.wybor(L('Budynek', 'Building'), DOMY.map((t, b) => { let z = 0; for (let i = 1; i <= NA; i++) if (ok(os, b * NA + i)) z++; return [b, h('span', {}, t, h('small', {}, z + ' / ' + NA))]; }), ktory, b => { budynek = b; postaw(b); });
     const link = (a, ik, t) => h('a', { href: a }, U.ikona(ik), t);
-    app.replaceChildren(h('main.mapa', { tabindex: -1 }, h('div.m-lewa', {}, h('div.m-gora', {}, h('button.narzedzie', { type: 'button', lang: U.P.lang === 'pl' ? 'en' : 'pl', onclick: () => { U.P.lang = U.P.lang === 'pl' ? 'en' : 'pl'; U.zapisz(); U.zastosuj(); trasa(); } }, U.P.lang === 'pl' ? 'English' : 'Polski'), h('button.ikona', { type: 'button', 'aria-label': L('Ustawienia', 'Settings'), onclick: () => U.ustawienia(v => { if (v === 'jezyk') trasa(); }) }, U.ikona('ust'))),
+    app.replaceChildren(h('main.mapa', { tabindex: -1 }, h('div.m-lewa', {}, h('div.m-gora', {}, h('button.narzedzie', { type: 'button', lang: U.P.lang === 'pl' ? 'en' : 'pl', onclick: () => { fokus = '.m-gora .narzedzie'; U.P.lang = U.P.lang === 'pl' ? 'en' : 'pl'; U.zapisz(); U.zastosuj(); trasa(); } }, U.P.lang === 'pl' ? 'English' : 'Polski'), h('button.ikona', { type: 'button', 'aria-label': L('Ustawienia', 'Settings'), onclick: async () => { await U.ustawienia(v => { if (v === 'jezyk') trasa(); }); const b = app.querySelector('.m-gora .ikona'); if (b && !app.contains(document.activeElement)) b.focus(); } }, U.ikona('ust'))),
       h('h1', {}, 'CappyPasta', h('span', {}, L('Konsola', 'Console'))), h('p.haslo', {}, L('Kapi od wczoraj zarządza serwerownią. Pomóż jej w 30 zgłoszeniach i zapal światło w każdym pokoju obu budynków.', 'Kapi has been running the server room since yesterday. Help her with 30 tickets and light up every room in both buildings.')),
-      U.wybor(L('System', 'System'), ['linux', 'windows'].map(o => [o, h('span', {}, SYS[o], h('small', {}, CT.zaliczone(U.P, o).length + ' / ' + CT.ile(o)))]), os, v => { budynek = null; idz('#' + v); }),
+      U.wybor(L('System', 'System'), ['linux', 'windows'].map(o => [o, h('span', {}, SYS[o], h('small', {}, CT.zaliczone(U.P, o).length + ' / ' + CT.ile(o)))]), os, v => { budynek = null; fokus = '.m-lewa .wybor [aria-pressed=true]'; idz('#' + v); }),
       h('button.glowny', { type: 'button', onclick: () => idz('#' + os + '/' + (n || 0)) }, n ? (ile ? L('Dalej: ', 'Next: ') : L('Zaczynamy: ', 'Start: ')) + n + '. ' + x(os, n).tytul : L('Wszystko działa! Piaskownica', 'Everything works! Sandbox')),
       h('nav.narz', { 'aria-label': L('Pomoce', 'Aids') }, link('#' + os + '/0', 'nowa', L('Piaskownica', 'Sandbox')), link('#notatki', 'lupa', L('Notatki', 'Notes')), link('#sciaga', 'drzewo', L('Ściąga', 'Cheat sheet')), link('#odznaki', 'dalej', L('Odznaki', 'Badges')))), h('div.ulica', {}, domy, dom), U.stopka()));
-    if (swieze) k.mina('radosc', 4000); swieze = null;
+    if (swieze) k.mina('radosc', 4000); swieze = null; if (fokus) app.querySelector(fokus).focus({ preventScroll: true }); // po przerysowaniu fokus wraca tam, gdzie był
+    fokus = '.mapa';
   }
   // ---- lekcja
   const tabela = (w, os) => h('table.por', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, L('Co robi', 'What it does')), h('th', { scope: 'col' }, 'Linux'), h('th', { scope: 'col' }, 'Windows'))), h('tbody', {}, w.map(r => h('tr', {}, h('th', { scope: 'row' }, r[0]), h('td', {}, r[1]), h('td', {}, r[2])))));
   function lekcja(os, nr) {
-    budynek = null; const l = x(os, nr), dalej = nr && nr < CT.ile(os) ? nr + 1 : 0, wroc = () => idz('#' + os);
+    fokus = '.mapa'; budynek = null; const l = x(os, nr), dalej = nr && nr < CT.ile(os) ? nr + 1 : 0, wroc = () => idz('#' + os);
     S = CT.stanowisko({ os, nr, zapis: 'lekcja.' + os + '.' + nr, odznaki: true, tabliczka: nr ? SYS[os] + ' ' + nr : SYS[os], tytul: nr ? l.tytul : L('Piaskownica', 'Sandbox'), powrot: wroc, powrotOpis: L('Mapa serwerowni', 'Server room map'), odNowaEkran: () => trasa(),
       dodatki: l.porownaj && l.porownaj.length ? [{ id: 'porownaj', t: L('Porównaj', 'Compare'), el: () => h('div', {}, tabela(l.porownaj, os)) }] : [],
       koniec: nr ? () => { swieze = os + '/' + nr; return [h('p.plak', {}, h('span.odz', { 'aria-hidden': 'true' }, l.blacha), L('Plakietka: ', 'Badge: ') + l.plakietka), h('div.po-lekcji', {}, dalej ? h('button.glowny', { type: 'button', onclick: () => idz('#' + os + '/' + dalej) }, L('Następne zgłoszenie', 'Next ticket')) : h('button.glowny', { type: 'button', onclick: wroc }, L('Zobacz budynek', 'See the building')), ok(inny(os), nr) ? null : h('button.zwykly', { type: 'button', onclick: () => idz('#' + inny(os) + '/' + nr) }, L('To samo w ', 'The same in ') + SYS[inny(os)]))]; } : undefined });
