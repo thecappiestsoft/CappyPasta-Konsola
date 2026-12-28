@@ -1,0 +1,46 @@
+/* Mapa kursu: nocny budynek serwerowni. Piętnaście pokoi, od piwnicy po strych; ukończona lekcja zapala światło. */
+:root{--noc:#17304a;--noc2:#0f2236;--mur:#d8c9ae;--mur2:#b7a583;--akcent:#ffc93c}
+.mapa{min-height:var(--h);background:var(--noc);color:#f3f7fa;display:grid;grid-template-columns:minmax(17rem,25rem) minmax(0,1fr);grid-template-rows:1fr auto;gap:0 clamp(1.5rem,4vw,5rem);padding:1.2rem clamp(1rem,4vw,4.5rem) 0}
+.mapa :focus-visible{outline-color:#fff}
+.m-lewa{display:flex;flex-direction:column;gap:1rem;justify-content:center;padding-bottom:1rem}
+.m-lewa h1{font-size:clamp(2.4rem,4.3vw,4rem);line-height:1;letter-spacing:-.02em}.m-lewa h1 span{display:block;font-size:.5em;letter-spacing:0;margin-top:.35rem;color:var(--akcent)}
+.m-lewa .wybor{box-shadow:inset 0 0 0 2px #8fa9c0}.m-lewa .wybor button{border-color:#8fa9c0;min-height:3.2rem;font-size:1.1rem}.m-lewa .wybor [aria-pressed=true]{background:#f3f7fa;color:#17304a}.wybor small{font-weight:400;display:block;font-size:.9rem}
+.m-lewa .glowny{min-height:3.6rem;font-size:1.15rem}
+.narz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.narz>*{color:#f3f7fa;box-shadow:inset 0 0 0 2px #5d7c98;min-height:2.9rem;border-radius:.5rem;display:flex;align-items:center;gap:.55rem;padding:.3rem .8rem;font-weight:700;text-decoration:none;text-align:left;line-height:1.15}.narz>*:hover{background:#27486a}
+.budynek{align-self:end;position:relative;background:var(--mur);border:.7rem solid var(--mur);border-bottom:0;border-radius:.5rem .5rem 0 0;display:flex;flex-direction:column-reverse;gap:.55rem;height:min(calc(var(--h) - 6.2rem),54rem);margin-top:2.6rem}
+.budynek:before{content:"";position:absolute;left:-1.6rem;right:-1.6rem;bottom:calc(100% + .7rem);height:1rem;background:#8b3f36;border-radius:.3rem .3rem 0 0}
+.pietro{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.pokoj{position:relative;overflow:hidden;background:#22384d;color:#eef4f8;text-decoration:none;border-radius:.2rem;padding:.45rem .7rem;display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;transition:background .35s}
+.pokoj:hover{background:#34536f}.pokoj:focus-visible{outline-offset:-3px;outline-width:4px;z-index:2}
+.pokoj .blacha{font-size:.85rem;padding:.28rem .45rem;background:#0f1e2c;color:#a8ffcb}.pokoj b{font-size:1.02rem;line-height:1.2;max-width:72%;position:relative;z-index:1}
+.pokoj .nr{font:700 1rem/1 var(--mono)}.p-gorka{display:flex;align-items:center;gap:.5rem;position:relative;z-index:1}
+.pokoj .rack{position:absolute;right:.5rem;bottom:0;width:34%;max-width:7.4rem;height:86%}
+.rack .sz{fill:#111f2b}.rack .j{fill:#2c465c}.rack .l{fill:#7c3a34}
+.pokoj.jest{background:#ffe08a;color:#2a1f00}.pokoj.jest:hover{background:#ffeab0}.jest .rack .l{fill:#38e08c}.jest .rack .j{fill:var(--k)}
+.pokoj.tutaj{background:#3b6a94;color:#fff}.pokoj.tutaj.jest{background:#ffe08a;color:#2a1f00}
+.pokoj .kapi-ramka{position:absolute;right:.3rem;bottom:0;width:46%;max-width:10rem;aspect-ratio:300/205;max-height:88%;overflow:hidden}.pokoj:has(.kapi-ramka) .rack{display:none}
+.mapa .stopka{grid-column:1/-1;background:var(--noc2);margin:0 calc(-1*clamp(1rem,4vw,4.5rem))}.mapa .stopka a{color:#cfdeea}
+.m-gora{display:flex;align-items:center;gap:.4rem}.m-gora .narzedzie:hover{background:#27486a}
+/* podstrony */
+.strona{min-height:var(--h);display:flex;flex-direction:column}.strona main{flex:1;width:min(66rem,100%);margin:0 auto;padding:1.3rem 1.5rem 2rem;display:flex;flex-direction:column;gap:1.4rem}
+.strona h2{font-size:1.3rem;line-height:1.25}
+.por{width:100%;border-collapse:collapse;background:var(--papier)}.por th,.por td{text-align:left;padding:.45rem .7rem;border-bottom:2px solid var(--sciana2);vertical-align:top}.por thead th{background:var(--metal2);color:#fff}.por td{font:700 .95rem/1.35 var(--mono);overflow-wrap:anywhere}.por th{font-weight:400}.por thead th{font-weight:700}.por{table-layout:fixed}
+.karta .por th,.karta .por td{padding:.45rem .4rem;font-size:.88rem}
+.not{display:flex;flex-direction:column;gap:.5rem;break-inside:avoid}.not .notatka{font-size:1rem}
+.odznaki{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.6rem}.odznaki li{display:flex;align-items:center;gap:.8rem;background:var(--papier);border-radius:.6rem;padding:.6rem .8rem;line-height:1.25}.odznaki small{display:block;color:var(--cichy);font-size:.92rem}.odznaki .brak .odz{background:none;color:var(--cichy);box-shadow:inset 0 0 0 2px var(--cichy)}
+.odznaki .odz{flex:none;font-size:.95rem}
+.po-lekcji{display:flex;flex-wrap:wrap;gap:.5rem}.po-lekcji>*{flex:1 1 8rem}.plak{display:flex;align-items:center;gap:.7rem;font-weight:700}
+@media (prefers-reduced-motion:no-preference){.ruch .pokoj.jest .l{animation:mruga 2.9s steps(1) infinite}.ruch .pokoj.jest .l:nth-of-type(2n){animation-duration:2.1s}.ruch .pokoj.swieze{animation:zapal 1.3s .3s steps(1) both}}
+@keyframes zapal{0%,24%,44%{background:#22384d;color:#eef4f8}12%,34%,60%,100%{background:#ffe08a;color:#2a1f00}}
+@media (max-height:760px) and (min-width:761px){.m-lewa{gap:.7rem}.budynek{gap:.4rem;margin-top:1.6rem}.pokoj b{font-size:.95rem}.m-lewa .glowny{min-height:3rem}}
+@media (max-width:760px),(max-height:480px){
+.mapa{height:var(--h);overflow:hidden;display:flex;flex-direction:column;gap:.45rem;padding:.4rem .5rem 0}.m-lewa{gap:.4rem;padding:0;flex:none}.m-lewa .haslo{display:none}.m-lewa h1{font-size:clamp(1.15rem,6.1vw,1.5rem);line-height:1.6}.m-lewa h1 span{display:inline;font-size:1em;margin-left:.35rem}
+.m-gora{position:absolute;right:.2rem;top:.1rem}.m-gora .narzedzie{padding:0 .5rem}.m-lewa .wybor button{min-height:2.75rem;font-size:1rem}.m-lewa .wybor small{display:inline;margin-left:.3rem}
+.m-lewa .glowny{min-height:2.75rem;font-size:1rem;padding:.2rem .6rem}.narz{grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem}.narz>*{flex-direction:column;justify-content:center;gap:0;padding:.15rem;font-size:.75rem;min-height:2.75rem;text-align:center}
+.budynek{flex:1;min-height:0;height:auto;align-self:stretch;margin:0;border-width:.3rem .3rem 0;gap:.25rem}.budynek:before{display:none}.pietro{gap:.25rem}
+.pokoj{padding:.25rem .35rem}.pokoj .rack{display:none}.pokoj b{max-width:none;font-size:.78rem;line-height:1.12;font-weight:700}.pokoj .blacha{font-size:.72rem;padding:.18rem .3rem}.pokoj .nr{font-size:.85rem}.p-gorka{gap:.3rem}.pokoj .kapi-ramka{width:3rem;right:.05rem;max-height:60%}
+.mapa .stopka{padding:0;font-size:.78rem;flex:none;margin:0 -.5rem}
+.strona main{padding:.8rem .7rem 1.4rem}.por th,.por td{padding:.4rem .35rem;font-size:.85rem}.odznaki{grid-template-columns:minmax(0,1fr)}}
+@media (max-height:480px){.mapa{flex-direction:row;padding-top:2.6rem}.m-lewa{width:14rem;justify-content:flex-start}.m-lewa h1{position:absolute;top:.5rem;left:.7rem}.m-gora{top:0}.mapa .stopka{display:none}.narz{grid-template-columns:repeat(2,minmax(0,1fr))}.pokoj b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
+@media print{body{background:#fff;color:#000}.s-gora,.stopka,.niedruk{display:none!important}.strona main{padding:0;width:100%}.por thead th{background:#fff;color:#000;border-bottom:2px solid #000}.por{font-size:10pt}@page{margin:14mm}.kom-p{break-inside:avoid}}
+@media (max-width:760px) and (max-height:600px){.pokoj{padding:.18rem .3rem;gap:.08rem}.pokoj b{font-size:.74rem;line-height:1.08}.m-lewa .glowny,.m-lewa .wybor button,.narz>*{min-height:2.5rem}.mapa{gap:.3rem}.m-lewa{gap:.3rem}}
