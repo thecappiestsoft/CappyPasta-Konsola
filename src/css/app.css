@@ -7,7 +7,7 @@
 .m-lewa .wybor{box-shadow:inset 0 0 0 2px #8fa9c0}.m-lewa .wybor button{border-color:#8fa9c0;min-height:3.2rem;font-size:1.1rem}.m-lewa .wybor [aria-pressed=true]{background:#f3f7fa;color:#17304a}.wybor small{font-weight:400;display:block;font-size:.9rem}
 .m-lewa .glowny{min-height:3.6rem;font-size:1.15rem}
 .narz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.narz>*{color:#f3f7fa;box-shadow:inset 0 0 0 2px #5d7c98;min-height:2.9rem;border-radius:.5rem;display:flex;align-items:center;gap:.55rem;padding:.3rem .8rem;font-weight:700;text-decoration:none;text-align:left;line-height:1.15}.narz>*:hover{background:#27486a}
-.budynek{align-self:end;position:relative;background:var(--mur);border:.7rem solid var(--mur);border-bottom:0;border-radius:.5rem .5rem 0 0;display:flex;flex-direction:column-reverse;gap:.55rem;height:min(calc(var(--h) - 6.2rem),54rem);margin-top:2.6rem}
+.budynek{align-self:end;position:relative;background:var(--mur);border:.7rem solid var(--mur);border-bottom:0;border-radius:.5rem .5rem 0 0;display:flex;flex-direction:column-reverse;gap:.55rem;height:min(calc(var(--h) - 7.2rem),54rem);margin-top:2.6rem}
 .budynek:before{content:"";position:absolute;left:-1.6rem;right:-1.6rem;bottom:calc(100% + .7rem);height:1rem;background:#8b3f36;border-radius:.3rem .3rem 0 0}
 .pietro{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
 .pokoj{position:relative;overflow:hidden;background:#22384d;color:#eef4f8;text-decoration:none;border-radius:.2rem;padding:.45rem .7rem;display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;transition:background .35s}
