@@ -1,5 +1,7 @@
 # CappyPasta – Konsola
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – Konsola na CappySoft.pl](https://cappysoft.pl/2026/12/28/cappypasta-konsola/)
+
 Kurs wiersza poleceń w 15 zgłoszeniach. Kapi od wczoraj zarządza serwerownią i potrzebuje pomocy: zgubiła raport, dysk jest pełny, a drukarka coś knuje. Każda lekcja ma wersję dla **Linuxa (bash)** i **Windows (cmd)**. Ukończona zapala światło w kolejnym pokoju budynku.
 
 **Aplikacja:** https://app.cappysoft.pl/CappyPasta-Konsola/
