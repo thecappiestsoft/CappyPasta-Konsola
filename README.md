@@ -2,7 +2,7 @@
 
 🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – Konsola na CappySoft.pl](https://cappysoft.pl/2026/12/28/cappypasta-konsola/)
 
-Kurs wiersza poleceń w 15 zgłoszeniach. Kapi od wczoraj zarządza serwerownią i potrzebuje pomocy: zgubiła raport, dysk jest pełny, a drukarka coś knuje. Każda lekcja ma wersję dla **Linuxa (bash)** i **Windows (cmd)**. Ukończona zapala światło w kolejnym pokoju budynku.
+Kurs wiersza poleceń w 30 zgłoszeniach. Kapi od wczoraj zarządza serwerownią i potrzebuje pomocy: zgubiła raport, dysk jest pełny, a drukarka coś knuje. Każda lekcja ma wersję dla **Linuxa (bash)** i **Windows (cmd)**. Ukończona zapala światło w kolejnym pokoju jednego z dwóch budynków: **Podstawy** (lekcje 1–15) i **Administracja** (16–30).
 
 **Aplikacja:** https://app.cappysoft.pl/CappyPasta-Konsola/
 
@@ -27,6 +27,21 @@ Otwórz `index.html` albo jeden plik `dist/CappyPasta-Konsola.html`. Nie trzeba 
 | 13 | Robię to samo 100 razy | skrypt bash | plik `.bat` |
 | 14 | Zmienne środowiskowe | `export`, `$PATH` | `set`, `%PATH%` |
 | 15 | Egzamin Kapi | losowo zepsuty serwer | losowo zepsuty serwer |
+| 16 | Skąd wziąć pomoc | `man`, `--help`, `history` | `/?`, `help`, `doskey /history` |
+| 17 | Edytor w terminalu | `nano` | `notepad` |
+| 18 | Sortowanie i liczenie | `sort`, `uniq`, `cut` | `sort`, `find /c` |
+| 19 | Zamiana tekstu w plikach / Tekst na kawałki | `sed`, `tee` | `for /f` |
+| 20 | Kto tu rządzi | `sudo`, `id`, `groups` | `whoami`, `net user`, `net localgroup` |
+| 21 | Usługa nie wstaje | `systemctl`, `journalctl` | `sc`, `net start` |
+| 22 | Otwarte porty | `ss`, `kill`, `curl` | `netstat -ano`, `taskkill`, `curl` |
+| 23 | Nazwy i droga w sieci | `nslookup`, `traceroute` | `nslookup`, `tracert` |
+| 24 | Skrypt, który decyduje | `read`, `if` | `set /p`, `if`, `goto` |
+| 25 | Pakowanie i kopia zapasowa | `tar`, `gzip` | `robocopy`, `tar` |
+| 26 | Co się zmieniło? | `diff` | `fc`, `robocopy /l` |
+| 27 | Skróty i dowiązania | `ln -s`, `alias` | `mklink`, `doskey` |
+| 28 | Nowa osoba w zespole | `useradd`, `passwd`, `usermod` | `net user`, `net localgroup`, `icacls` |
+| 29 | Zadanie na trzecią w nocy | `crontab` | `schtasks` |
+| 30 | Wielki egzamin | sześć losowych usterek naraz | sześć losowych usterek naraz |
 
 ## Na lekcji
 
@@ -45,7 +60,7 @@ Postęp zostaje w tej przeglądarce i nigdzie nie jest wysyłany. Na wspólnym k
 node tools/lekcje.js          każda lekcja, oba systemy, oba języki, wszystkie rozwiązania wzorcowe
 node tools/test.js            komendy, flagi i cofanie
 node tools/bundle.js          jeden plik w dist/
-node tools/przegladarka.js    15 lekcji w obu ścieżkach wpisanych w Chrome, telefon, kontrast, druk
+node tools/przegladarka.js    30 lekcji w obu ścieżkach wpisanych w Chrome, telefon, kontrast, druk
 ```
 
 Każda lekcja ma co najmniej dwa różne rozwiązania w teście. Nie sprawdzono kursu na prawdziwych telefonach, w Firefoksie, Safari ani z czytnikiem ekranu. Zgodność komend z prawdziwymi systemami i jej granice opisuje README projektu CappyTerminal.
