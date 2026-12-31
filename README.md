@@ -69,6 +69,12 @@ Każda lekcja ma co najmniej dwa różne rozwiązania w teście. Nie sprawdzono 
 
 Zwykłe pliki HTML, CSS i JavaScript, bez zależności. Własne pliki kursu to `index.html`, `src/js/app.js` i `src/css/app.css`. Reszta `src/js` i `src/css` to kopia silnika z [CappyTerminal](https://github.com/thecappiestsoft/CappyTerminal): zmieniaj ją tam i przenoś skryptem `tools/synchronizuj.js`.
 
+## Program na Windows, macOS i Linux
+
+Gotowe wersje, które działają bez internetu i przeglądarki, są w [wydaniach](https://github.com/thecappiestsoft/CappyPasta-Konsola/releases/latest). Nie mają płatnego podpisu, więc przy pierwszym uruchomieniu system pokaże ostrzeżenie.
+
+Buduje je GitHub Actions z folderu [`desktop/`](desktop): podnieś wersję w `desktop/package.json`, scal zmianę i dodaj tag z tym samym numerem, np. `v1.0.1`. Paczki trafią do szkicu wydania.
+
 ## Licencja
 
 MIT, © 2026 [CappySoft.pl](https://cappysoft.pl). Czcionka Roboto ma własną licencję w folderze `fonts`.
