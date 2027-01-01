@@ -2,7 +2,7 @@
 (function (CT) {
   'use strict';
   const U = CT.UI, { h, svg, L } = U, app = document.getElementById('app'), KOL = ['zolty', 'niebieski', 'czerwony', 'zielony', 'fiolet', 'pomarancz'], SYS = { linux: 'Linux', windows: 'Windows' }, NA = 15; let S = null, swieze = null, budynek = null, fokus = '';
-  U.klucz = 'cappypasta-konsola'; const idz = a => { if (location.hash === a) trasa(); else location.hash = a; }, inny = os => os === 'linux' ? 'windows' : 'linux';
+  U.klucz = 'cappypasta-konsola'; U.nazwa = () => L('CappyPasta – Konsola', 'CappyPasta – Console'); const idz = a => { if (location.hash === a) trasa(); else location.hash = a; }, inny = os => os === 'linux' ? 'windows' : 'linux';
   const ok = (os, n) => !!(U.P.lekcje[os + '/' + n] && U.P.lekcje[os + '/' + n].ok), x = (os, n) => CT.lekcja(os, n, U.P.lang, { wybor: U.P.wybor[os], wybor11: U.P.wybor[os + '/11'], zaliczone: [], ziarno: 1 }), nast = os => { for (let i = 1; i <= CT.ile(os); i++) if (!ok(os, i)) return i; return 0; };
   const rack = i => { const s = svg('svg', { viewBox: '0 0 60 80', preserveAspectRatio: 'xMaxYMax meet', class: 'rack', 'aria-hidden': 'true' }); s.append(svg('path', { class: 'sz', d: 'M4 4h52v76H4z' })); for (let j = 0; j < 6; j++) { const w = 20 + (i * 7 + j * 11) % 20; s.append(svg('path', { class: 'j', d: `M9 ${9 + j * 12}h${w}v7h-${w}z` }), svg('circle', { class: 'l', cx: 48, cy: 12.5 + j * 12, r: 2.6 })); } return s; };
   // ---- mapa
